@@ -1,13 +1,30 @@
 # DocAI
 
-Extract structured data from  unstructured documents using Answer.AI's [Byaldi](https://github.com/AnswerDotAI/byaldi), OpenAI [gpt-4o](https://platform.openai.com/docs/guides/vision), and [Langchain's structured output](https://python.langchain.com/v0.1/docs/modules/model_io/chat/structured_output/).
+Extract structured data from unstructured documents using Answer.AI's [Byaldi](https://github.com/AnswerDotAI/byaldi), OpenAI [gpt-4o](https://platform.openai.com/docs/guides/vision), and [Langchain's structured output](https://python.langchain.com/v0.1/docs/modules/model_io/chat/structured_output/).
 
-### Installation
+## Project Overview
+DocAI is a document intelligence tool that leverages NLP and OCR to extract structured information from PDFs and other unstructured documents. It integrates advanced AI models for accurate data extraction and provides structured outputs ready for analysis or automation.
+
+## Technologies Used
+- **Python 3.10+**
+- **Google Cloud / Local AI APIs**
+- **LangChain** for structured outputs
+- **OpenAI GPT-4o** for NLP and vision tasks
+- **Byaldi** for document parsing
+
+## Prerequisites
+- Python 3.10+
+- pyenv
+- Poetry
+- OpenAI API Key
+- Hugging Face Token (HF_TOKEN)
+
+## Installation
 ```bash
 pyenv virtualenv 3.10.6 docai
 pyenv activate docai
 poetry install
-```
+
 
 ### Environment vars
 Ensure you have an OPENAI_API_KEY and HF_TOKEN set in your environment variables.
@@ -22,7 +39,6 @@ export HF_TOKEN=<your token>
 Build the index from the pdfs/ folder:
 ```bash
 python scripts/build_index.py --folder "pdfs/" --index_name "application"
-```
 
 Extraction structured information from the index (open extract.py to see queries and pydantic models):
 ```bash
